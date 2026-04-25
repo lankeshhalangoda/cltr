@@ -1,16 +1,30 @@
-# React + Vite
+# CLTR Command Center
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**CLTR** (Culture) is an **AI-powered organizational culture and operations dashboard**. It serves as a centralized "Executive Command Center" for HR directors, team leads, and operations managers to gauge and improve the health of their workplace.
 
-Currently, two official plugins are available:
+## What it Does
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Instead of just showing raw surveys or disconnected metrics, CLTR translates complex organizational data—like team sentiment, staff retention risk, operational friction, and neighborhood/remote engagement—into predictive, actionable insights.
 
-## React Compiler
+It highlights critical alerts (e.g., impending burnout risk or high-impact project delays) and proactively offers leadership recommendations, such as opening up cross-team communication channels, adjusting meeting load, or triggering a team wellness initiative. This allows organizations to resolve cultural friction and operational bottlenecks *before* they impact employee retention or systemic health.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Design Aesthetic: Neo-Brutalism
+The UI is built using a modern **Neo-Brutalist** aesthetic. 
+- **High-Impact Colors:** Uses a vibrant periwinkle background with a dark dot-matrix pattern, paired with flat, bright tones (cyan, mint, coral, yellow) for internal cards.
+- **Bold Typography:** Features the *Space Grotesk* geometric sans-serif font with heavy, uppercase headings and stark drop shadows.
+- **"Mobile Frame" Cards:** Cards are styled to look like sleek, dark mobile phone bezels with extreme border radiuses (`40px`) and heavy drop shadows.
+- **Dynamic Illustrations:** Integrates UnDraw SVGs, dynamically color-matched to the dashboard's striking palette.
 
-## Expanding the ESLint configuration
+## Key Features
+- **Live Culture Overview:** Real-time stats on employee sentiment, team velocity, and engagement scores.
+- **Predictive Feeds:** A timeline that predicts upcoming cultural or operational friction points.
+- **Interactive Settings:** A settings modal system to configure integrations, HR policies, and AI explanation thresholds.
+- **Fluid Animations:** Smooth page transitions and modal overlays built with Framer Motion.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Tech Stack
+- React & Vite
+- Tailwind CSS (with custom Neo-Brutalist config)
+- Framer Motion (Animations & Page Transitions)
+- Recharts (Data Visualizations)
+- Lucide React (Icons)
+- UnDraw SVGs (Illustrations)

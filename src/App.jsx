@@ -550,10 +550,10 @@ function OverviewPage() {
       <DashboardCard tone="blue" className="mb-8">
         <div className="flex flex-col md:flex-row items-center gap-6 p-4">
           <div className="flex-1 space-y-4">
-            <h2 className="font-heading text-3xl md:text-4xl font-extrabold text-[#1e1e24] leading-tight tracking-tight">Welcome to M-CHEF Command Center</h2>
+            <h2 className="font-heading text-3xl md:text-4xl font-extrabold text-[#1e1e24] leading-tight tracking-tight">Welcome to CLTR Command Center</h2>
             <p className="text-sm md:text-base font-bold text-[#1e1e24]/80 leading-relaxed max-w-3xl">
-              M-CHEF is an AI-powered operational dashboard built for high-volume hospitality. 
-              It provides real-time insights, staffing optimization, and predictive alerts to help you manage floor flow, revenue, and staff allocation before bottlenecks happen.
+              CLTR is an AI-powered organizational culture and operations dashboard. 
+              It provides real-time insights into team sentiment, operational health, and predictive metrics to help you proactively manage workplace culture, staff engagement, and systemic friction before bottlenecks happen.
             </p>
           </div>
           <div className="w-48 shrink-0 hidden md:block">
