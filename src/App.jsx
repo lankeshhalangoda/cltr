@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { Bell, CalendarRange, Compass, FileText, HeartHandshake, Home, Lightbulb, MapPinned, Settings, Sparkles, Users } from 'lucide-react'
 import { useState } from 'react'
+import { createPortal } from 'react-dom'
 import { NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 
@@ -1150,13 +1151,48 @@ function ReportsPage() {
   )
 }
 
+function ToggleSwitch({ enabled, onChange }) {
+  return (
+    <button
+      type="button"
+      className={`relative inline-flex h-7 w-14 flex-shrink-0 cursor-pointer rounded-full border-4 border-[#1e1e24] transition-colors duration-200 ease-in-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e1e24] focus-visible:ring-opacity-75 shadow-[2px_2px_0px_#1e1e24] ${
+        enabled ? 'bg-mint-400' : 'bg-slate-200'
+      }`}
+      style={{ backgroundColor: enabled ? '#6ddccf' : '#e2e8f0' }}
+      onClick={() => onChange(!enabled)}
+    >
+      <span className="sr-only">Toggle setting</span>
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-[#1e1e24] shadow ring-0 transition duration-200 ease-in-out mt-[2px] ml-[2px] ${
+          enabled ? 'translate-x-7' : 'translate-x-0'
+        }`}
+      />
+    </button>
+  )
+}
+
 function SettingsPage() {
   const [modalOpen, setModalOpen] = useState(false)
   const [activeSetting, setActiveSetting] = useState(null)
+  
+  const [toggles, setToggles] = useState({
+    "Predictive Staffing Alerts": true,
+    "Automated Guest Recovery": false,
+    "Email Summaries (Daily)": true,
+    "SMS Critical Alerts": true,
+    "Push Notifications": false,
+    "Dark Mode": false,
+    "Compact View": false,
+  })
 
   const handleEdit = (settingName) => {
     setActiveSetting(settingName)
     setModalOpen(true)
+  }
+
+  const handleToggle = (name) => {
+    setToggles(prev => ({...prev, [name]: !prev[name]}))
   }
 
   const settingsGroups = [
@@ -1164,26 +1200,44 @@ function SettingsPage() {
       groupName: "General Setup",
       tone: "neutral",
       fields: [
-        { name: "Restaurant Name", value: "The Daily Grind, NY" },
-        { name: "Timezone", value: "America/New_York (EST)" },
+        { type: 'text', name: "Restaurant Name", value: "The Daily Grind, NY", description: "Your business legal entity name" },
+        { type: 'text', name: "Timezone", value: "America/New_York (EST)", description: "Local time for reporting and alerts" },
       ]
     },
     {
       groupName: "Integrations & Data",
       tone: "charcoal",
       fields: [
-        { name: "POS System", value: "Square (Active)" },
-        { name: "Payroll", value: "Gusto (Active)" },
-        { name: "Loyalty CRM", value: "Not Connected" },
+        { type: 'text', name: "POS System", value: "Square (Active)", description: "Primary source of truth for transactions" },
+        { type: 'text', name: "Payroll", value: "Gusto (Active)", description: "Labor mapping and compliance" },
+        { type: 'text', name: "Loyalty CRM", value: "Not Connected", description: "Customer retention profiles" },
       ]
     },
     {
       groupName: "AI Preferences",
       tone: "blue",
       fields: [
-        { name: "AI Profile", value: "Ops + Growth (Default)" },
-        { name: "Explainability Level", value: "High (Manager Default)" },
-        { name: "Alert Threshold", value: "Medium (Standard Noise)" },
+        { type: 'text', name: "AI Profile", value: "Ops + Growth (Default)", description: "Core learning objective for the AI" },
+        { type: 'toggle', name: "Predictive Staffing Alerts", description: "Notify before queue pressure builds up" },
+        { type: 'toggle', name: "Automated Guest Recovery", description: "Trigger follow-ups for negative reviews" },
+      ]
+    },
+    {
+      groupName: "Notifications",
+      tone: "coral",
+      fields: [
+        { type: 'toggle', name: "Email Summaries (Daily)", description: "End of day health snapshot" },
+        { type: 'toggle', name: "SMS Critical Alerts", description: "Immediate paging for P1 issues" },
+        { type: 'toggle', name: "Push Notifications", description: "Mobile app device alerts" },
+      ]
+    },
+    {
+      groupName: "Display & Appearance",
+      tone: "mint",
+      fields: [
+        { type: 'toggle', name: "Dark Mode", description: "Enable dark theme across the workspace" },
+        { type: 'toggle', name: "Compact View", description: "Increase data density on tables" },
+        { type: 'text', name: "Primary Language", value: "English (US)", description: "Interface localization" },
       ]
     }
   ]
@@ -1195,40 +1249,79 @@ function SettingsPage() {
       subtitle="Brand setup, integrations, roles, AI preferences, alerts, and platform controls."
       focus="Operational integrity, access governance, and system reliability"
     >
-      <div className="space-y-6 max-w-4xl">
-        {settingsGroups.map((group) => (
-          <DashboardCard key={group.groupName} tone={group.tone}>
-            <div className="mb-4 pb-2 border-b-4 border-current opacity-80">
-              <h3 className="font-heading text-xl font-bold uppercase">{group.groupName}</h3>
-            </div>
-            <div className="space-y-4">
-              {group.fields.map((field) => (
-                <div key={field.name} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-3xl border-4 border-[#1e1e24] bg-white text-[#1e1e24] shadow-[4px_4px_0px_#1e1e24] transition-transform hover:-translate-y-1">
-                  <div>
-                    <p className="font-bold uppercase">{field.name}</p>
-                    <p className="text-sm font-bold text-[#1e1e24]/70 mt-1">{field.value}</p>
+      <div className="grid gap-6 md:grid-cols-2 w-full">
+        <div className="space-y-6">
+          {settingsGroups.slice(0, 3).map((group) => (
+            <DashboardCard key={group.groupName} tone={group.tone}>
+              <div className="mb-6 pb-2 border-b-4 border-current opacity-80">
+                <h3 className="font-heading text-xl font-bold uppercase">{group.groupName}</h3>
+              </div>
+              <div className="space-y-4">
+                {group.fields.map((field) => (
+                  <div key={field.name} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-3xl border-4 border-[#1e1e24] bg-white text-[#1e1e24] shadow-[4px_4px_0px_#1e1e24] transition-transform hover:-translate-y-1">
+                    <div className="flex-1">
+                      <p className="font-bold uppercase text-sm">{field.name}</p>
+                      {field.description && <p className="text-xs font-bold text-[#1e1e24]/60 mt-1">{field.description}</p>}
+                      {field.type === 'text' && <p className="text-sm font-bold text-[#1e1e24] mt-2 bg-slate-100 inline-block px-3 py-1 rounded-lg border-2 border-transparent">{field.value}</p>}
+                    </div>
+                    {field.type === 'text' ? (
+                      <button onClick={() => handleEdit(field.name)} className="control-btn control-btn-primary shrink-0 self-start sm:self-center">
+                        Edit
+                      </button>
+                    ) : (
+                      <div className="shrink-0 self-start sm:self-center">
+                        <ToggleSwitch enabled={toggles[field.name]} onChange={() => handleToggle(field.name)} />
+                      </div>
+                    )}
                   </div>
-                  <button onClick={() => handleEdit(field.name)} className="control-btn control-btn-primary shrink-0">
-                    Edit {field.name.split(' ')[0]}
-                  </button>
-                </div>
-              ))}
-            </div>
-          </DashboardCard>
-        ))}
+                ))}
+              </div>
+            </DashboardCard>
+          ))}
+        </div>
+        <div className="space-y-6">
+          {settingsGroups.slice(3).map((group) => (
+            <DashboardCard key={group.groupName} tone={group.tone}>
+              <div className="mb-6 pb-2 border-b-4 border-current opacity-80">
+                <h3 className="font-heading text-xl font-bold uppercase">{group.groupName}</h3>
+              </div>
+              <div className="space-y-4">
+                {group.fields.map((field) => (
+                  <div key={field.name} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-3xl border-4 border-[#1e1e24] bg-white text-[#1e1e24] shadow-[4px_4px_0px_#1e1e24] transition-transform hover:-translate-y-1">
+                    <div className="flex-1">
+                      <p className="font-bold uppercase text-sm">{field.name}</p>
+                      {field.description && <p className="text-xs font-bold text-[#1e1e24]/60 mt-1">{field.description}</p>}
+                      {field.type === 'text' && <p className="text-sm font-bold text-[#1e1e24] mt-2 bg-slate-100 inline-block px-3 py-1 rounded-lg border-2 border-transparent">{field.value}</p>}
+                    </div>
+                    {field.type === 'text' ? (
+                      <button onClick={() => handleEdit(field.name)} className="control-btn control-btn-primary shrink-0 self-start sm:self-center">
+                        Edit
+                      </button>
+                    ) : (
+                      <div className="shrink-0 self-start sm:self-center">
+                        <ToggleSwitch enabled={toggles[field.name]} onChange={() => handleToggle(field.name)} />
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </DashboardCard>
+          ))}
+        </div>
       </div>
 
       <AnimatePresence>
-        {modalOpen && (
+        {modalOpen && createPortal(
           <motion.div 
             initial={{ opacity: 0 }} 
             animate={{ opacity: 1 }} 
             exit={{ opacity: 0 }} 
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#1e1e24]/80 backdrop-blur-sm p-4"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#1e1e24]/80 backdrop-blur-sm p-4"
           >
             <motion.div 
               initial={{ scale: 0.9, y: 20 }} 
               animate={{ scale: 1, y: 0 }} 
+              exit={{ scale: 0.9, y: 20 }}
               className="w-full max-w-md bg-white rounded-[40px] border-4 border-[#1e1e24] shadow-[8px_8px_0px_#1e1e24] p-6 sm:p-8 flex flex-col gap-6"
             >
               <h3 className="font-heading text-2xl font-bold text-[#1e1e24] uppercase leading-tight tracking-tight">Edit {activeSetting}</h3>
@@ -1241,7 +1334,8 @@ function SettingsPage() {
                 <button onClick={() => setModalOpen(false)} className="control-btn control-btn-primary">Save Changes</button>
               </div>
             </motion.div>
-          </motion.div>
+          </motion.div>,
+          document.body
         )}
       </AnimatePresence>
     </PageFrame>
