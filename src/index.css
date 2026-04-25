@@ -1,0 +1,230 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
+  
+  /* Vibrant Solid Palette */
+  --color-coral: #ff6b6b;
+  --color-blue: #48dbfb;
+  --color-mint: #1dd1a1;
+  --color-yellow: #feca57;
+  --color-cyan: #0abde3;
+  --color-fuchsia: #ff9ff3;
+  --color-purple: #5f27cd;
+  
+  /* Neo-brutalist Base Colors */
+  --color-card-bg: #1e1e24; /* Very dark slate, almost black */
+  --color-bg-main: #686de0; /* Solid periwinkle/indigo */
+}
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  body {
+    @apply m-0 min-h-screen text-slate-100 font-sans antialiased overflow-x-hidden;
+    background-color: #686de0;
+    background-image: radial-gradient(#1e1e24 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-4 ring-yellow-400 ring-offset-2 ring-offset-[#686de0];
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading uppercase font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .app-shell {
+    @apply min-h-screen text-slate-100;
+  }
+
+  .app-shell-inner {
+    @apply mx-auto flex w-full max-w-[1720px] gap-6 px-4 py-6 md:px-8 md:py-8;
+  }
+
+  .main-panel {
+    @apply w-full rounded-[40px] border-0 bg-transparent p-0 sm:p-0 md:p-0;
+  }
+
+  .top-bar {
+    @apply mb-8 flex flex-col gap-3 rounded-full border-4 border-[#1e1e24] bg-white px-6 py-4 sm:flex-row sm:items-center sm:justify-between text-[#1e1e24] shadow-[8px_8px_0px_#1e1e24];
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 rounded-2xl border-4 border-transparent px-4 py-3 text-sm font-bold uppercase text-white transition-all duration-200;
+  }
+
+  .sidebar-link:hover {
+    @apply bg-white/10;
+  }
+
+  .sidebar-link.active {
+    @apply bg-white text-[#686de0] border-[#1e1e24] shadow-[4px_4px_0px_#1e1e24];
+  }
+
+  .top-nav-scroll {
+    @apply flex gap-4 overflow-x-auto pb-6 xl:hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .top-nav-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .top-nav-chip {
+    @apply inline-flex shrink-0 items-center gap-2 rounded-full border-4 border-[#1e1e24] bg-white px-5 py-2.5 text-sm font-bold uppercase text-[#1e1e24] transition-all hover:-translate-y-1 hover:shadow-[4px_4px_0px_#1e1e24];
+  }
+
+  .top-nav-chip.active {
+    @apply bg-yellow-400 shadow-[4px_4px_0px_#1e1e24];
+  }
+
+  .control-btn {
+    @apply inline-flex items-center gap-1.5 rounded-full border-2 border-[#1e1e24] bg-white px-4 py-1.5 text-xs font-bold uppercase text-[#1e1e24] transition-all hover:-translate-y-0.5 hover:shadow-[2px_2px_0px_#1e1e24] active:translate-y-0 active:shadow-none;
+  }
+
+  .control-btn-primary {
+    @apply bg-yellow-400;
+  }
+
+  .control-btn-ghost {
+    @apply bg-transparent border-[#1e1e24] text-[#1e1e24] hover:bg-[#1e1e24] hover:text-white;
+  }
+
+  .status-dot {
+    @apply inline-block h-2.5 w-2.5 rounded-full border-2 border-[#1e1e24] bg-green-400;
+  }
+
+  .pill {
+    @apply rounded-full bg-cyan-300 border-2 border-[#1e1e24] px-3 py-1 text-xs font-bold uppercase text-[#1e1e24];
+  }
+
+  .pill-muted {
+    @apply rounded-full border-2 border-[#1e1e24] bg-slate-200 px-3 py-1 text-xs font-bold uppercase text-[#1e1e24];
+  }
+
+  .input {
+    @apply w-full rounded-2xl border-4 border-[#1e1e24] bg-white px-4 py-3 text-sm font-bold text-[#1e1e24] outline-none transition-transform focus:-translate-y-1 focus:shadow-[4px_4px_0px_#1e1e24];
+  }
+
+  .section-title {
+    @apply text-xs font-bold uppercase tracking-[0.2em] opacity-80;
+  }
+
+  .micro-label {
+    @apply text-[10px] font-bold uppercase tracking-[0.25em] text-[#1e1e24];
+  }
+
+  /* NEO-BRUTALISM CARD BASE (The Mobile Frame Look) */
+  .dashboard-card {
+    @apply relative flex flex-col overflow-hidden rounded-[40px] bg-[#1e1e24] p-2 shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-transform duration-300;
+  }
+  
+  .dashboard-card-inner {
+    @apply flex h-full flex-col overflow-hidden rounded-[32px] bg-[#27272f] p-4 sm:p-5;
+  }
+
+  /* INNER BLOCKS / TONES */
+  /* These are the colored sections inside the dark frame */
+  .inner-block {
+    @apply rounded-3xl p-4 transition-all;
+  }
+  
+  .inner-neutral {
+    @apply bg-[#31313a] text-white;
+  }
+  .inner-charcoal {
+    @apply bg-slate-800 text-white;
+  }
+  .inner-accent {
+    @apply bg-blue-500 text-white;
+  }
+  .inner-blue {
+    @apply bg-cyan-300 text-[#1e1e24];
+  }
+  .inner-muted {
+    @apply bg-white text-[#1e1e24];
+  }
+  .inner-purple {
+    @apply bg-purple-400 text-[#1e1e24];
+  }
+  .inner-coral {
+    @apply bg-red-400 text-[#1e1e24];
+  }
+  .inner-mint {
+    @apply bg-green-400 text-[#1e1e24];
+  }
+  .inner-yellow {
+    @apply bg-yellow-400 text-[#1e1e24];
+  }
+  .inner-cream {
+    @apply bg-amber-100 text-[#1e1e24];
+  }
+
+  .card-title {
+    @apply font-heading text-[1.5rem] font-bold uppercase leading-tight sm:text-[1.75rem] lg:text-[2rem] tracking-tight;
+  }
+
+  .card-description {
+    @apply text-sm font-medium leading-relaxed mt-2 opacity-90;
+  }
+
+  .card-chip {
+    @apply rounded-full border-2 border-current bg-transparent px-3 py-1 text-[10px] font-bold uppercase tracking-widest shadow-[2px_2px_0px_currentColor] whitespace-nowrap;
+  }
+
+  .card-action {
+    @apply mt-4 text-xs font-bold uppercase tracking-wide opacity-80;
+  }
+
+  .dashboard-grid {
+    @apply grid items-stretch gap-6 sm:gap-8;
+  }
+
+  .dashboard-grid-hero {
+    @apply xl:grid-cols-[1.5fr_1fr];
+  }
+
+  .dashboard-grid-main {
+    @apply md:grid-cols-2 xl:grid-cols-3;
+  }
+
+  .dashboard-grid-utility {
+    @apply lg:grid-cols-2;
+  }
+
+  .flip-card-wrap {
+    @apply relative h-full min-h-[350px];
+    perspective: 1500px;
+  }
+
+  .flip-card-inner {
+    @apply relative h-full w-full transition-transform duration-700;
+    transform-style: preserve-3d;
+  }
+
+  .flip-card-face {
+    @apply absolute inset-0 w-full h-full;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .flip-card-back {
+    transform: rotateY(180deg);
+  }
+}
